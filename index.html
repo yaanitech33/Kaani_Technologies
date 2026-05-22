@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaani Technologies | Innovación QR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:#050505;color:white;overflow-x:hidden;}
+body::before{content:'';position:fixed;width:700px;height:700px;background:radial-gradient(circle,#d4a24f 0%,transparent 70%);top:-300px;right:-200px;opacity:.15;z-index:-1;}
+body::after{content:'';position:fixed;width:600px;height:600px;background:radial-gradient(circle,#f5d28a 0%,transparent 70%);bottom:-300px;left:-200px;opacity:.08;z-index:-1;}
+header{position:fixed;top:0;width:100%;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(16px);background:rgba(0,0,0,.55);border-bottom:1px solid rgba(212,162,79,.15);z-index:999;}
+.logo{display:flex;align-items:center;gap:18px;}
+.logo-circle{width:78px;height:78px;border-radius:50%;background:linear-gradient(145deg,#f5d28a,#c99743,#7a4f13);padding:4px;box-shadow:0 0 20px rgba(212,162,79,.4),0 0 60px rgba(212,162,79,.15);animation:glow 4s infinite alternate;}
+@keyframes glow{from{transform:scale(1);}to{transform:scale(1.03);}}
+.inner-logo{width:100%;height:100%;border-radius:50%;background:#000;border:2px solid rgba(255,215,140,.4);position:relative;display:flex;justify-content:center;align-items:center;overflow:hidden;}
+.inner-logo::before{content:"KAANI TECHNOLOGIES";position:absolute;top:11px;font-size:5px;letter-spacing:2px;color:white;}
+.inner-logo::after{content:'"UN CÓDIGO, UN FUTURO"';position:absolute;bottom:10px;font-size:4px;letter-spacing:1px;color:white;}
+.inner-logo span{font-size:30px;color:white;font-family:cursive;transform:rotate(-10deg);}
+.logo h1{font-size:22px;color:#f5d28a;font-weight:700;}
+nav a{text-decoration:none;color:white;margin-left:30px;transition:.3s;position:relative;}
+nav a:hover{color:#f5d28a;}
+nav a::after{content:'';position:absolute;width:0%;height:2px;background:#d4a24f;left:0;bottom:-6px;transition:.3s;}
+nav a:hover::after{width:100%;}
+.hero{min-height:100vh;display:flex;justify-content:space-between;align-items:center;gap:60px;padding:170px 8% 120px;flex-wrap:wrap;}
+.hero-text{flex:1;min-width:320px;}
+.tag{display:inline-block;padding:12px 25px;border-radius:40px;border:1px solid rgba(212,162,79,.35);background:rgba(212,162,79,.08);color:#f5d28a;margin-bottom:35px;font-size:15px;}
+.hero-text h2{font-size:78px;line-height:1.1;font-weight:900;margin-bottom:30px;}
+.hero-text h2 span{color:#d4a24f;}
+.hero-text p{color:#d1d5db;line-height:1.9;font-size:18px;max-width:700px;}
+.buttons{margin-top:45px;display:flex;gap:20px;flex-wrap:wrap;}
+.btn{padding:17px 38px;border-radius:14px;text-decoration:none;font-weight:600;transition:.35s;}
+.primary{background:linear-gradient(145deg,#f5d28a,#c99743);color:black;box-shadow:0 0 30px rgba(212,162,79,.35);}
+.primary:hover{transform:translateY(-5px);}
+.secondary{border:1px solid #c99743;color:#f5d28a;}
+.secondary:hover{background:rgba(212,162,79,.08);}
+.hero-card{flex:1;display:flex;justify-content:center;min-width:320px;}
+.card{width:450px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(212,162,79,.15);border-radius:35px;padding:45px;backdrop-filter:blur(20px);box-shadow:0 0 70px rgba(212,162,79,.15);position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;width:300px;height:300px;background:radial-gradient(circle,#d4a24f,transparent 70%);top:-150px;right:-150px;opacity:.2;}
+.card-logo{width:210px;height:210px;margin:auto;border-radius:50%;background:linear-gradient(145deg,#f5d28a,#c99743,#7a4f13);padding:5px;}
+.card-inner-logo{width:100%;height:100%;border-radius:50%;background:black;border:3px solid rgba(255,215,140,.4);position:relative;display:flex;justify-content:center;align-items:center;}
+.card-inner-logo::before{content:"KAANI TECHNOLOGIES";position:absolute;top:18px;font-size:10px;letter-spacing:4px;}
+.card-inner-logo::after{content:'"UN CÓDIGO, UN FUTURO"';position:absolute;bottom:18px;font-size:8px;letter-spacing:2px;}
+.card-inner-logo span{font-size:90px;font-family:cursive;transform:rotate(-10deg);}
+.card h3{margin-top:35px;font-size:36px;color:#f5d28a;text-align:center;}
+.card p{margin-top:18px;color:#d1d5db;line-height:1.9;text-align:center;}
+.services{padding:120px 8%;text-align:center;}
+.section-title{font-size:58px;margin-bottom:20px;}
+.section-title span{color:#d4a24f;}
+.section-text{max-width:800px;margin:auto;color:#cbd5e1;line-height:1.8;}
+.service-grid{margin-top:70px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:35px;}
+.service-box{background:rgba(255,255,255,.03);border:1px solid rgba(212,162,79,.1);border-radius:30px;padding:45px 35px;transition:.4s;position:relative;overflow:hidden;}
+.service-box::before{content:'';position:absolute;width:200px;height:200px;background:radial-gradient(circle,#d4a24f,transparent 70%);top:-100px;right:-100px;opacity:.08;}
+.service-box:hover{transform:translateY(-12px);border-color:#d4a24f;box-shadow:0 0 35px rgba(212,162,79,.18);}
+.service-box i{font-size:55px;}
+.service-box h3{margin:25px 0 15px;color:#f5d28a;font-size:24px;}
+.service-box p{color:#d1d5db;line-height:1.8;}
+.process{padding:120px 8%;}
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;margin-top:60px;}
+.step{background:rgba(255,255,255,.03);padding:35px;border-radius:25px;border:1px solid rgba(212,162,79,.1);transition:.3s;}
+.step:hover{transform:translateY(-8px);border-color:#d4a24f;}
+.step-number{font-size:45px;font-weight:900;color:#d4a24f;margin-bottom:20px;}
+.step h4{margin-bottom:15px;font-size:22px;}
+.stats{padding:100px 8%;}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;}
+.stat-box{text-align:center;padding:45px 25px;background:rgba(255,255,255,.03);border-radius:25px;border:1px solid rgba(212,162,79,.1);}
+.stat-box h2{font-size:50px;color:#f5d28a;}
+.stat-box p{margin-top:10px;color:#d1d5db;}
+footer{padding:60px 8%;text-align:center;border-top:1px solid rgba(255,255,255,.08);color:#9ca3af;background:black;}
+footer h3{color:#f5d28a;margin-bottom:20px;}
+@media(max-width:950px){nav{display:none;}.hero{text-align:center;}.buttons{justify-content:center;}.hero-text h2{font-size:52px;}.section-title{font-size:42px;}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+<div class="logo-circle">
+<div class="inner-logo"><span>KT</span></div>
+</div>
+<h1>KAANI TECHNOLOGIES</h1>
+</div>
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#servicios">Servicios</a>
+<a href="#proceso">Proceso</a>
+<a href="#contacto">Contacto</a>
+</nav>
+</header>
+
+<section class="hero" id="inicio">
+<div class="hero-text">
+<div class="tag">Innovación • Tecnología • QR Inteligente</div>
+<h2>El Futuro de las <span>Credenciales Inteligentes</span></h2>
+<p>Kaani Technologies desarrolla soluciones tecnológicas modernas enfocadas en credenciales inteligentes con código QR dinámico. Nuestro sistema permite acceso rápido a información digital, actualización en tiempo real y una experiencia futurista, segura y ecológica para estudiantes, instituciones y empresas.</p>
+<div class="buttons">
+<a href="#servicios" class="btn primary">Explorar Servicios</a>
+<a href="#contacto" class="btn secondary">Contactar</a>
+</div>
+</div>
+<div class="hero-card">
+<div class="card">
+<div class="card-logo">
+<div class="card-inner-logo"><span>KT</span></div>
+</div>
+<h3>Kaani Tech</h3>
+<p>Credencial inteligente con código QR dinámico, editable y moderno, diseñada para conectar identidad digital, tecnología y seguridad en un solo sistema.</p>
+</div>
+</div>
+</section>
+
+<section class="services" id="servicios">
+<h2 class="section-title">Servicios <span>Tecnológicos</span></h2>
+<p class="section-text">Nuestra microempresa combina diseño, innovación y automatización digital para crear soluciones QR accesibles, modernas y adaptadas a las nuevas generaciones.</p>
+<div class="service-grid">
+<div class="service-box"><i>📱</i><h3>Credenciales Inteligentes</h3><p>Credenciales digitales modernas con acceso inmediato mediante escaneo QR desde cualquier celular.</p></div>
+<div class="service-box"><i>⚡</i><h3>QR Dinámico Editable</h3><p>Actualización de información en tiempo real sin necesidad de reemplazar la credencial.</p></div>
+<div class="service-box"><i>🌎</i><h3>Tecnología Ecológica</h3><p>Sistema digital que reduce el uso de plástico y materiales físicos innecesarios.</p></div>
+<div class="service-box"><i>🎨</i><h3>Diseño Personalizado</h3><p>Diseños juveniles, modernos y adaptables para escuelas, empresas o eventos.</p></div>
+<div class="service-box"><i>🔒</i><h3>Seguridad Digital</h3><p>Control inteligente de información con acceso rápido y organizado.</p></div>
+<div class="service-box"><i>☁️</i><h3>Innovación Digital</h3><p>Soluciones tecnológicas enfocadas en el futuro y la transformación digital.</p></div>
+</div>
+</section>
+
+<section class="process" id="proceso">
+<h2 class="section-title" style="text-align:center;">Proceso <span>de Desarrollo</span></h2>
+<div class="process-grid">
+<div class="step"><div class="step-number">01</div><h4>Diseño Digital</h4><p>Creación profesional de la credencial desde computadora o celular.</p></div>
+<div class="step"><div class="step-number">02</div><h4>Registro de Datos</h4><p>Integración de información personalizada del usuario o estudiante.</p></div>
+<div class="step"><div class="step-number">03</div><h4>Generación QR</h4><p>Creación de código QR dinámico editable y seguro.</p></div>
+<div class="step"><div class="step-number">04</div><h4>Integración Tecnológica</h4><p>Vinculación del QR con perfiles, sitios o información digital.</p></div>
+<div class="step"><div class="step-number">05</div><h4>Verificación</h4><p>Comprobación del funcionamiento del QR en diferentes dispositivos.</p></div>
+<div class="step"><div class="step-number">06</div><h4>Entrega Final</h4><p>Producto terminado listo para uso institucional o empresarial.</p></div>
+</div>
+</section>
+
+<section class="stats">
+<div class="stats-grid">
+<div class="stat-box"><h2>100%</h2><p>Diseño Personalizado</p></div>
+<div class="stat-box"><h2>QR</h2><p>Editable y Dinámico</p></div>
+<div class="stat-box"><h2>24/7</h2><p>Acceso Digital</p></div>
+<div class="stat-box"><h2>ECO</h2><p>Reducción de Plástico</p></div>
+</div>
+</section>
+
+<footer id="contacto">
+<h3>Kaani Technologies</h3>
+<p>"Un Código, Un Futuro"</p>
+<br>
+<p>Innovación tecnológica enfocada en credenciales inteligentes, automatización digital y soluciones QR modernas.</p>
+<br><br>
+© 2026 Kaani Technologies • Diseño Futurista Premium
+<br><br>
+Colaboración tecnológica con INOVEX
+</footer>
+
+</body>
+</html>
